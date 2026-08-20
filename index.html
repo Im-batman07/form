@@ -361,41 +361,47 @@
 
                 <!-- Email -->
                 <div class="form-group">
-                    <label for="email">
-                        Email <span>*</span>
-                    </label>
-
-                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                   <label>Email *</label>
+    <input
+        type="email"
+        name="email"
+        placeholder="Enter your email"
+        required
+    >
                 </div>
 
 
                 <!-- Name -->
                 <div class="form-group">
-                    <label for="name">
-                        Name <span>*</span>
-                    </label>
-
-                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    <label>Name *</label>
+    <input
+        type="text"
+        name="name"
+        placeholder="Enter your name"
+        required
+    >
                 </div>
 
 
                 <!-- Requirements -->
                 <div class="form-group">
-                    <label for="requirements">
-                        Requirements <span>*</span>
-                    </label>
-
-                    <textarea id="requirements" name="requirements" placeholder="Tell me your requirements..." rows="6"
-                        required></textarea>
+                    <label>Requirements *</label>
+    <textarea
+        name="requirements"
+        placeholder="Tell me your requirements..."
+        required
+    ></textarea>
                 </div>
 
 
                 <!-- Satisfaction -->
                 <div class="form-group">
 
-                    <label>
-                        Satisfaction <span>*</span>
-                    </label>
+                    <input
+        type="hidden"
+        name="satisfaction"
+        id="satisfaction"
+    >
 
                     <div class="rating">
 
@@ -449,129 +455,36 @@
 
     </section>
     <script>
-        const contactForm = document.getElementById("contactForm");
 
-        const submitButton = document.getElementById("submitButton");
+const form = document.getElementById("contactForm");
 
-        const formMessage = document.getElementById("formMessage");
+form.addEventListener("submit", function(event) {
 
+    // Stop the browser from refreshing the page.
+    event.preventDefault();
 
-        contactForm.addEventListener("submit", function (event) {
+    // Collect all inputs that have a name attribute.
+    const formData = new FormData(form);
 
-            event.preventDefault();
+    // Convert the form data into normal key=value data.
+    const data = new URLSearchParams(formData);
 
+    // Send the data to Google Apps Script.
+    fetch("https://script.google.com/macros/s/AKfycbxU8MVqc1TzAgHniQ0b7oCIT7fCO-9cNWcoLlkri19issGjERAHxAu4E8yRkPCEkMeH/exec", {
+        method: "POST",
+        body: data,
+        mode: "no-cors"
+    });
 
-            /* Get values */
+    // Show confirmation.
+    alert("Form submitted successfully!");
 
-            const email =
-                document.getElementById("email").value.trim();
+    // Clear the form.
+    form.reset();
 
-            const name =
-                document.getElementById("name").value.trim();
+});
 
-            const requirements =
-                document.getElementById("requirements").value.trim();
-
-            const selectedRating =
-                document.querySelector(
-                    'input[name="satisfaction"]:checked'
-                );
-
-
-            /* Check rating */
-
-            if (!selectedRating) {
-
-                formMessage.textContent =
-                    "Please select a satisfaction rating.";
-
-                return;
-            }
-
-
-            const satisfaction =
-                selectedRating.value;
-
-
-            /* Disable button */
-
-            submitButton.disabled = true;
-
-            submitButton.textContent = "Submitting...";
-
-            formMessage.textContent = "";
-
-
-            /* Data */
-
-            const data = {
-
-                email: email,
-
-                name: name,
-
-                requirements: requirements,
-
-                satisfaction: satisfaction
-
-            };
-
-
-            /* Send to Google Apps Script */
-
-            fetch(
-                "https://script.google.com/macros/s/AKfycbxU8MVqc1TzAgHniQ0b7oCIT7fCO-9cNWcoLlkri19issGjERAHxAu4E8yRkPCEkMeH/exec",
-                {
-                    method: "POST",
-
-                    mode: "no-cors",
-
-                    body: JSON.stringify(data)
-                }
-            )
-
-                .then(function () {
-
-                    /* Success */
-
-                    formMessage.textContent =
-                        "✓ Thank you! Your response has been submitted.";
-
-                    formMessage.style.color = "green";
-
-
-                    /* Clear form */
-
-                    contactForm.reset();
-
-
-                    /* Restore button */
-
-                    submitButton.disabled = false;
-
-                    submitButton.textContent = "Submit";
-
-                })
-
-                .catch(function (error) {
-
-                    console.error(error);
-
-
-                    formMessage.textContent =
-                        "Something went wrong. Please try again.";
-
-                    formMessage.style.color = "red";
-
-
-                    submitButton.disabled = false;
-
-                    submitButton.textContent = "Submit";
-
-                });
-
-        });
-    </script>
+</script>
 </body>
 
 </html>
